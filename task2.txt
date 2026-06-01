@@ -1,0 +1,112 @@
+1. How do you select elements in the DOM?
+
+DOM elements can be selected using JavaScript methods:
+
+document.getElementById("id");
+document.getElementsByClassName("class");
+document.getElementsByTagName("p");
+document.querySelector(".class");
+document.querySelectorAll("p");
+
+Answer: DOM elements are selected using methods like getElementById(), querySelector(), and querySelectorAll().
+
+2. What are Event Listeners?
+
+Event listeners wait for user actions and execute a function when the event occurs.
+
+button.addEventListener("click", function() {
+    alert("Button clicked!");
+});
+
+Answer: Event listeners detect events such as clicks, key presses, and mouse movements.
+
+3. Explain Event Delegation.
+
+Event delegation attaches a single event listener to a parent element instead of multiple child elements.
+
+document.getElementById("list").addEventListener("click", function(e) {
+    console.log(e.target);
+});
+
+Benefits:
+
+Better performance
+Less memory usage
+Handles dynamically added elements
+4. How do you prevent default behavior in JS?
+
+Use preventDefault().
+
+document.querySelector("a").addEventListener("click", function(e){
+    e.preventDefault();
+});
+
+Answer: preventDefault() stops the browser's default action.
+
+5. What is the difference between var, let, and const?
+var	let	const
+Function scoped	Block scoped	Block scoped
+Can be redeclared	Cannot be redeclared	Cannot be redeclared
+Can be reassigned	Can be reassigned	Cannot be reassigned
+var a = 10;
+let b = 20;
+const c = 30;
+6. How does Bubbling and Capturing work in events?
+
+Bubbling: Event travels from child to parent.
+
+Button → Div → Body
+
+Capturing: Event travels from parent to child.
+
+Body → Div → Button
+
+Answer: Bubbling is bottom-up; capturing is top-down event propagation.
+
+7. How do you add and remove classes in JS?
+element.classList.add("active");
+element.classList.remove("active");
+element.classList.toggle("active");
+
+Answer: Classes are manipulated using the classList property.
+
+8. What is Closure in JavaScript?
+
+A closure is a function that remembers variables from its outer scope even after the outer function has finished.
+
+function outer() {
+    let count = 0;
+
+    return function() {
+        count++;
+        return count;
+    };
+}
+
+const counter = outer();
+console.log(counter());
+
+Answer: Closure allows a function to access variables from its parent scope.
+
+9. Explain Arrow Functions.
+
+Arrow functions provide a shorter syntax for writing functions.
+
+const add = (a, b) => a + b;
+
+Equivalent to:
+
+function add(a, b){
+    return a + b;
+}
+
+Answer: Arrow functions are concise functions introduced in ES6.
+
+10. What is the difference between == and === ?
+==	===
+Checks value only	Checks value and type
+Performs type conversion	No type conversion
+5 == "5";   // true
+5 === "5";  // false
+
+Answer: == compares values, while === compares both value and datatype.
