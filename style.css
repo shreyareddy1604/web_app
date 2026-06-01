@@ -1,0 +1,146 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(
+    135deg,
+    #667eea,
+    #764ba2,
+    #6dd5ed);
+    background-size:400% 400%;
+    animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+    from{
+        background-position:left;
+    }
+    to{
+        background-position:right;
+    }
+}
+
+.container{
+    width:90%;
+    max-width:550px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+    color:white;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.input-box input{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    font-size:16px;
+}
+
+.input-box button{
+    width:55px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:20px;
+    color:white;
+    background:linear-gradient(45deg,#ff512f,#dd2476);
+    transition:0.3s;
+}
+
+.input-box button:hover{
+    transform:scale(1.1);
+}
+
+.stats{
+    text-align:center;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+#taskList{
+    list-style:none;
+}
+
+.task{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.2);
+    animation:slideIn 0.4s ease;
+}
+
+@keyframes slideIn{
+    from{
+        opacity:0;
+        transform:translateY(-10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.task span{
+    flex:1;
+    cursor:pointer;
+    font-size:17px;
+}
+
+.completed span{
+    text-decoration:line-through;
+    color:#c8ffc8;
+}
+
+.actions{
+    display:flex;
+    gap:8px;
+}
+
+.complete-btn,
+.delete-btn{
+    border:none;
+    padding:8px 10px;
+    border-radius:8px;
+    cursor:pointer;
+    color:white;
+}
+
+.complete-btn{
+    background:#28a745;
+}
+
+.delete-btn{
+    background:#dc3545;
+}
+
+.complete-btn:hover,
+.delete-btn:hover{
+    transform:scale(1.05);
+}
